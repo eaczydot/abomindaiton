@@ -6,69 +6,137 @@
         <style>
             :root {
                 --background-transparent: transparent;
-                --text-color: #e5e5e7;
-                --border-color: rgba(255, 255, 255, 0.2);
-                --header-background: rgba(0, 0, 0, 0.8);
-                --header-actions-color: rgba(255, 255, 255, 0.6);
-                --main-content-background: rgba(0, 0, 0, 0.8);
-                --button-background: rgba(0, 0, 0, 0.5);
-                --button-border: rgba(255, 255, 255, 0.1);
-                --icon-button-color: rgb(229, 229, 231);
-                --hover-background: rgba(255, 255, 255, 0.1);
-                --input-background: rgba(0, 0, 0, 0.3);
-                --placeholder-color: rgba(255, 255, 255, 0.4);
-                --focus-border-color: #007aff;
-                --focus-box-shadow: rgba(0, 122, 255, 0.2);
-                --input-focus-background: rgba(0, 0, 0, 0.5);
-                --scrollbar-track: rgba(0, 0, 0, 0.2);
-                --scrollbar-thumb: rgba(255, 255, 255, 0.2);
-                --scrollbar-thumb-hover: rgba(255, 255, 255, 0.3);
-                --preview-video-background: rgba(0, 0, 0, 0.9);
-                --preview-video-border: rgba(255, 255, 255, 0.15);
-                --option-label-color: rgba(255, 255, 255, 0.8);
-                --screen-option-background: rgba(0, 0, 0, 0.4);
-                --screen-option-hover-background: rgba(0, 0, 0, 0.6);
-                --screen-option-selected-background: rgba(0, 122, 255, 0.15);
-                --screen-option-text: rgba(255, 255, 255, 0.7);
-                --description-color: rgba(255, 255, 255, 0.6);
-                --start-button-background: white;
-                --start-button-color: black;
-                --start-button-border: white;
-                --start-button-hover-background: rgba(255, 255, 255, 0.8);
-                --start-button-hover-border: rgba(0, 0, 0, 0.2);
-                --text-input-button-background: #007aff;
-                --text-input-button-hover: #0056b3;
-                --link-color: #007aff;
-                --key-background: rgba(255, 255, 255, 0.1);
-                --scrollbar-background: rgba(0, 0, 0, 0.4);
+                /* Liquid Glass Color Palette */
+                --text-color: #f5f5f7;
+                --text-secondary: rgba(245, 245, 247, 0.7);
+                --text-tertiary: rgba(245, 245, 247, 0.5);
+
+                /* Glass Effects - Liquid Glass uses deeper blur */
+                --glass-blur: 20px;
+                --glass-blur-intense: 30px;
+                --glass-opacity-light: 0.08;
+                --glass-opacity-medium: 0.12;
+                --glass-opacity-dark: 0.18;
+
+                /* Borders - More refined gradients */
+                --border-color: rgba(255, 255, 255, 0.12);
+                --border-color-hover: rgba(255, 255, 255, 0.18);
+                --border-gradient: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.05) 100%);
+
+                /* Backgrounds - Refined dark tones */
+                --header-background: rgba(10, 10, 10, 0.4);
+                --header-background-intense: rgba(5, 5, 5, 0.6);
+                --header-actions-color: rgba(245, 245, 247, 0.65);
+
+                /* Main content containers */
+                --main-content-background: rgba(15, 15, 15, 0.4);
+                --main-content-background-intense: rgba(10, 10, 10, 0.5);
+
+                /* Button states */
+                --button-background: rgba(255, 255, 255, 0.06);
+                --button-background-hover: rgba(255, 255, 255, 0.12);
+                --button-background-active: rgba(255, 255, 255, 0.15);
+                --button-border: rgba(255, 255, 255, 0.08);
+                --icon-button-color: #f5f5f7;
+
+                /* Interactive states */
+                --hover-background: rgba(255, 255, 255, 0.08);
+                --active-background: rgba(255, 255, 255, 0.12);
+
+                /* Input fields */
+                --input-background: rgba(255, 255, 255, 0.05);
+                --input-background-focused: rgba(255, 255, 255, 0.08);
+                --placeholder-color: rgba(245, 245, 247, 0.35);
+
+                /* Focus states */
+                --focus-border-color: #0a84ff;
+                --focus-box-shadow: rgba(10, 132, 255, 0.25);
+                --focus-glow: rgba(10, 132, 255, 0.15);
+
+                /* Recording states */
+                --recording-color: #ff3b30;
+                --recording-glow: rgba(255, 59, 48, 0.3);
+
+                /* Success/Done states */
+                --success-color: #34c759;
+                --success-glow: rgba(52, 199, 89, 0.2);
+
+                /* Scrollbars - Refined */
+                --scrollbar-track: rgba(255, 255, 255, 0.03);
+                --scrollbar-thumb: rgba(255, 255, 255, 0.12);
+                --scrollbar-thumb-hover: rgba(255, 255, 255, 0.2);
+                --scrollbar-background: rgba(0, 0, 0, 0.2);
+
+                /* Preview/Video elements */
+                --preview-video-background: rgba(0, 0, 0, 0.6);
+                --preview-video-border: rgba(255, 255, 255, 0.1);
+
+                /* Options */
+                --option-label-color: rgba(245, 245, 247, 0.85);
+                --screen-option-background: rgba(255, 255, 255, 0.05);
+                --screen-option-hover-background: rgba(255, 255, 255, 0.1);
+                --screen-option-selected-background: rgba(10, 132, 255, 0.15);
+                --screen-option-text: rgba(245, 245, 247, 0.75);
+                --description-color: rgba(245, 245, 247, 0.6);
+
+                /* Buttons */
+                --start-button-background: #f5f5f7;
+                --start-button-color: #000000;
+                --start-button-border: rgba(255, 255, 255, 0.3);
+                --start-button-hover-background: white;
+                --start-button-hover-border: rgba(255, 255, 255, 0.4);
+                --start-button-shadow: rgba(0, 0, 0, 0.15);
+
+                /* Text input buttons */
+                --text-input-button-background: #0a84ff;
+                --text-input-button-hover: #0071e3;
+                --text-input-button-active: #0056b3;
+
+                /* Links */
+                --link-color: #0a84ff;
+
+                /* Key backgrounds */
+                --key-background: rgba(255, 255, 255, 0.08);
+
+                /* Shadows - More refined */
+                --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.12);
+                --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.18);
+                --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.25);
+                --shadow-inner: inset 0 1px 2px rgba(255, 255, 255, 0.08);
 
                 /* Layout-specific variables */
-                --header-padding: 10px 20px;
+                --header-padding: 12px 22px;
                 --header-font-size: 16px;
-                --header-gap: 12px;
-                --header-button-padding: 8px 16px;
+                --header-gap: 14px;
+                --header-button-padding: 8px 18px;
                 --header-icon-padding: 8px;
                 --header-font-size-small: 13px;
-                --main-content-padding: 20px;
-                --main-content-margin-top: 10px;
+                --main-content-padding: 22px;
+                --main-content-margin-top: 12px;
                 --icon-size: 24px;
-                --border-radius: 7px;
-                --content-border-radius: 7px;
+                --border-radius: 12px;
+                --content-border-radius: 12px;
+
+                /* Animation timings */
+                --transition-fast: 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+                --transition-normal: 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+                --transition-slow: 0.35s cubic-bezier(0.16, 1, 0.3, 1);
             }
 
             /* Compact layout styles */
             :root.compact-layout {
-                --header-padding: 6px 12px;
+                --header-padding: 8px 14px;
                 --header-font-size: 13px;
-                --header-gap: 6px;
-                --header-button-padding: 4px 8px;
-                --header-icon-padding: 4px;
+                --header-gap: 8px;
+                --header-button-padding: 6px 12px;
+                --header-icon-padding: 6px;
                 --header-font-size-small: 10px;
-                --main-content-padding: 10px;
-                --main-content-margin-top: 2px;
-                --icon-size: 16px;
-                --border-radius: 4px;
-                --content-border-radius: 4px;
+                --main-content-padding: 14px;
+                --main-content-margin-top: 8px;
+                --icon-size: 18px;
+                --border-radius: 10px;
+                --content-border-radius: 10px;
+                --glass-blur: 18px;
             }
 
             html,

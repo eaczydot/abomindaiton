@@ -176,14 +176,15 @@ export class AskView extends LitElement {
             flex-direction: column;
             height: 100%;
             width: 100%;
-            background: rgba(0, 0, 0, 0.6);
-            border-radius: 12px;
-            outline: 0.5px rgba(255, 255, 255, 0.3) solid;
-            outline-offset: -1px;
-            backdrop-filter: blur(1px);
+            background: rgba(15, 15, 15, 0.4);
+            border-radius: var(--content-border-radius);
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(var(--glass-blur));
+            -webkit-backdrop-filter: blur(var(--glass-blur));
             box-sizing: border-box;
             position: relative;
             overflow: hidden;
+            box-shadow: var(--shadow-md), inset 0 1px 2px rgba(255, 255, 255, 0.08);
         }
 
         .ask-container::before {
@@ -195,11 +196,10 @@ export class AskView extends LitElement {
             bottom: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 0, 0, 0.15);
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-            border-radius: 12px;
-            filter: blur(10px);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.01) 100%);
+            border-radius: var(--content-border-radius);
             z-index: -1;
+            pointer-events: none;
         }
 
         .response-header {
@@ -208,8 +208,9 @@ export class AskView extends LitElement {
             align-items: center;
             padding: 12px 16px;
             background: transparent;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid var(--border-color);
             flex-shrink: 0;
+            transition: all var(--transition-fast);
         }
 
         .response-header.hidden {
@@ -226,24 +227,26 @@ export class AskView extends LitElement {
         .response-icon {
             width: 20px;
             height: 20px;
-            background: rgba(255, 255, 255, 0.2);
+            background: var(--button-background);
+            border: 1px solid var(--border-color);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
+            transition: all var(--transition-fast);
         }
 
         .response-icon svg {
             width: 12px;
             height: 12px;
-            stroke: rgba(255, 255, 255, 0.9);
+            stroke: var(--text-color);
         }
 
         .response-label {
             font-size: 13px;
             font-weight: 500;
-            color: rgba(255, 255, 255, 0.9);
+            color: var(--text-color);
             white-space: nowrap;
             position: relative;
             overflow: hidden;
@@ -278,7 +281,7 @@ export class AskView extends LitElement {
 
         .question-text {
             font-size: 13px;
-            color: rgba(255, 255, 255, 0.7);
+            color: var(--text-tertiary);
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -294,11 +297,11 @@ export class AskView extends LitElement {
         }
 
         .copy-button {
-            background: transparent;
-            color: rgba(255, 255, 255, 0.9);
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: var(--button-background);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
             padding: 4px;
-            border-radius: 3px;
+            border-radius: 4px;
             cursor: pointer;
             display: flex;
             align-items: center;
@@ -306,13 +309,15 @@ export class AskView extends LitElement {
             min-width: 24px;
             height: 24px;
             flex-shrink: 0;
-            transition: background-color 0.15s ease;
+            transition: all var(--transition-fast);
             position: relative;
             overflow: hidden;
         }
 
         .copy-button:hover {
-            background: rgba(255, 255, 255, 0.15);
+            background: var(--button-background-hover);
+            border-color: var(--border-color-hover);
+            color: var(--text-color);
         }
 
         .copy-button svg {
@@ -320,7 +325,7 @@ export class AskView extends LitElement {
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            transition: opacity 0.2s ease-in-out, transform 0.2s ease-in-out;
+            transition: opacity var(--transition-fast), transform var(--transition-fast);
         }
 
         .copy-button .check-icon {
@@ -339,25 +344,24 @@ export class AskView extends LitElement {
         }
 
         .close-button {
-            background: rgba(255, 255, 255, 0.07);
-            color: white;
-            border: none;
+            background: var(--button-background);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
             padding: 4px;
-            border-radius: 20px;
-            outline: 1px rgba(255, 255, 255, 0.3) solid;
-            outline-offset: -1px;
-            backdrop-filter: blur(0.5px);
+            border-radius: 6px;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            width: 20px;
-            height: 20px;
+            width: 24px;
+            height: 24px;
+            transition: all var(--transition-fast);
         }
 
         .close-button:hover {
-            background: rgba(255, 255, 255, 0.1);
-            color: rgba(255, 255, 255, 1);
+            background: var(--button-background-hover);
+            border-color: var(--border-color-hover);
+            color: var(--text-color);
         }
 
         .response-container {
@@ -371,6 +375,7 @@ export class AskView extends LitElement {
             min-height: 0;
             max-height: 400px;
             position: relative;
+            color: var(--text-color);
         }
 
         .response-container.hidden {
@@ -382,17 +387,17 @@ export class AskView extends LitElement {
         }
 
         .response-container::-webkit-scrollbar-track {
-            background: rgba(255, 255, 255, 0.05);
+            background: var(--scrollbar-track);
             border-radius: 3px;
         }
 
         .response-container::-webkit-scrollbar-thumb {
-            background: rgba(255, 255, 255, 0.2);
+            background: var(--scrollbar-thumb);
             border-radius: 3px;
         }
 
         .response-container::-webkit-scrollbar-thumb:hover {
-            background: rgba(255, 255, 255, 0.3);
+            background: var(--scrollbar-thumb-hover);
         }
 
         .loading-dots {
@@ -406,7 +411,7 @@ export class AskView extends LitElement {
         .loading-dot {
             width: 8px;
             height: 8px;
-            background: rgba(255, 255, 255, 0.6);
+            background: var(--text-secondary);
             border-radius: 50%;
             animation: pulse 1.5s ease-in-out infinite;
         }
@@ -440,11 +445,11 @@ export class AskView extends LitElement {
             position: relative;
             padding: 2px 0;
             margin: 0;
-            transition: background-color 0.15s ease;
+            transition: background-color var(--transition-fast);
         }
 
         .response-line:hover {
-            background: rgba(255, 255, 255, 0.05);
+            background: var(--hover-background);
             border-radius: 4px;
         }
 

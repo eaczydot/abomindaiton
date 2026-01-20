@@ -118,14 +118,18 @@ export class ListenView extends LitElement {
         .assistant-container {
             display: flex;
             flex-direction: column;
-            color: #ffffff;
+            color: var(--text-color);
             box-sizing: border-box;
             position: relative;
-            background: rgba(0, 0, 0, 0.6);
+            background: rgba(15, 15, 15, 0.4);
             overflow: hidden;
-            border-radius: 12px;
+            border-radius: var(--content-border-radius);
             width: 100%;
             height: 100%;
+            backdrop-filter: blur(var(--glass-blur));
+            -webkit-backdrop-filter: blur(var(--glass-blur));
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-md), inset 0 1px 2px rgba(255, 255, 255, 0.08);
         }
 
         .assistant-container::after {
@@ -135,9 +139,9 @@ export class ListenView extends LitElement {
             left: 0;
             right: 0;
             bottom: 0;
-            border-radius: 12px;
-            padding: 1px;
-            background: linear-gradient(169deg, rgba(255, 255, 255, 0.17) 0%, rgba(255, 255, 255, 0.08) 50%, rgba(255, 255, 255, 0.17) 100%);
+            border-radius: var(--content-border-radius);
+            padding: 0.5px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.05) 50%, rgba(255, 255, 255, 0.10) 100%);
             -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
             -webkit-mask-composite: destination-out;
             mask-composite: exclude;
@@ -153,30 +157,31 @@ export class ListenView extends LitElement {
             bottom: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 0, 0, 0.15);
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.01) 100%);
+            border-radius: var(--content-border-radius);
             z-index: -1;
+            pointer-events: none;
         }
 
         .top-bar {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 6px 16px;
-            min-height: 32px;
+            padding: 8px 16px;
+            min-height: 34px;
             position: relative;
             z-index: 1;
             width: 100%;
             box-sizing: border-box;
             flex-shrink: 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid var(--border-color);
+            transition: all var(--transition-fast);
         }
 
         .bar-left-text {
-            color: white;
+            color: var(--text-color);
             font-size: 13px;
-            font-family: 'Helvetica Neue', sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
             font-weight: 500;
             position: relative;
             overflow: hidden;
@@ -188,7 +193,7 @@ export class ListenView extends LitElement {
 
         .bar-left-text-content {
             display: inline-block;
-            transition: transform 0.3s ease;
+            transition: transform var(--transition-normal);
         }
 
         .bar-left-text-content.slide-in {
@@ -197,7 +202,7 @@ export class ListenView extends LitElement {
 
         .bar-controls {
             display: flex;
-            gap: 4px;
+            gap: 6px;
             align-items: center;
             flex-shrink: 0;
             width: 120px;
@@ -209,25 +214,27 @@ export class ListenView extends LitElement {
         .toggle-button {
             display: flex;
             align-items: center;
-            gap: 5px;
-            background: transparent;
-            color: rgba(255, 255, 255, 0.9);
-            border: none;
+            gap: 6px;
+            background: var(--button-background);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
             outline: none;
             box-shadow: none;
-            padding: 4px 8px;
-            border-radius: 5px;
+            padding: 5px 10px;
+            border-radius: 6px;
             font-size: 11px;
             font-weight: 500;
             cursor: pointer;
             height: 24px;
             white-space: nowrap;
-            transition: background-color 0.15s ease;
+            transition: all var(--transition-fast);
             justify-content: center;
         }
 
         .toggle-button:hover {
-            background: rgba(255, 255, 255, 0.1);
+            background: var(--button-background-hover);
+            border-color: var(--border-color-hover);
+            color: var(--text-color);
         }
 
         .toggle-button svg {
@@ -237,13 +244,13 @@ export class ListenView extends LitElement {
         }
 
         .copy-button {
-            background: transparent;
-            color: rgba(255, 255, 255, 0.9);
-            border: none;
+            background: var(--button-background);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
             outline: none;
             box-shadow: none;
             padding: 4px;
-            border-radius: 3px;
+            border-radius: 4px;
             cursor: pointer;
             display: flex;
             align-items: center;
@@ -251,13 +258,15 @@ export class ListenView extends LitElement {
             min-width: 24px;
             height: 24px;
             flex-shrink: 0;
-            transition: background-color 0.15s ease;
+            transition: all var(--transition-fast);
             position: relative;
             overflow: hidden;
         }
 
         .copy-button:hover {
-            background: rgba(255, 255, 255, 0.15);
+            background: var(--button-background-hover);
+            border-color: var(--border-color-hover);
+            color: var(--text-color);
         }
 
         .copy-button svg {
@@ -265,7 +274,7 @@ export class ListenView extends LitElement {
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            transition: opacity 0.2s ease-in-out, transform 0.2s ease-in-out;
+            transition: opacity var(--transition-fast), transform var(--transition-fast);
         }
 
         .copy-button .check-icon {
@@ -286,7 +295,7 @@ export class ListenView extends LitElement {
         .timer {
             font-family: 'Monaco', 'Menlo', monospace;
             font-size: 10px;
-            color: rgba(255, 255, 255, 0.7);
+            color: var(--text-tertiary);
         }
         
         /* ────────────────[ GLASS BYPASS ]─────────────── */

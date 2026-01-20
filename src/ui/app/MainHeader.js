@@ -10,7 +10,7 @@ export class MainHeader extends LitElement {
     static styles = css`
         :host {
             display: flex;
-            transition: transform 0.2s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.2s ease-out;
+            transition: transform var(--transition-normal), opacity var(--transition-normal);
         }
 
         :host(.hiding) {
@@ -33,7 +33,7 @@ export class MainHeader extends LitElement {
 
 
         * {
-            font-family: 'Helvetica Neue', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
             cursor: default;
             user-select: none;
         }
@@ -43,15 +43,18 @@ export class MainHeader extends LitElement {
             width: max-content;
             height: 47px;
             padding: 2px 10px 2px 13px;
-            background: transparent;
+            background: rgba(15, 15, 15, 0.35);
             overflow: hidden;
             border-radius: 9000px;
-            /* backdrop-filter: blur(1px); */
+            backdrop-filter: blur(var(--glass-blur));
+            -webkit-backdrop-filter: blur(var(--glass-blur));
             justify-content: space-between;
             align-items: center;
             display: inline-flex;
             box-sizing: border-box;
             position: relative;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm), inset 0 1px 2px rgba(255, 255, 255, 0.08);
         }
 
         .header::before {
@@ -60,9 +63,10 @@ export class MainHeader extends LitElement {
             top: 0; left: 0; right: 0; bottom: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 0, 0, 0.6);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.01) 100%);
             border-radius: 9000px;
             z-index: -1;
+            pointer-events: none;
         }
 
         .header::after {
@@ -70,8 +74,8 @@ export class MainHeader extends LitElement {
             position: absolute;
             top: 0; left: 0; right: 0; bottom: 0;
             border-radius: 9000px;
-            padding: 1px;
-            background: linear-gradient(169deg, rgba(255, 255, 255, 0.17) 0%, rgba(255, 255, 255, 0.08) 50%, rgba(255, 255, 255, 0.17) 100%); 
+            padding: 0.5px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.05) 50%, rgba(255, 255, 255, 0.10) 100%);
             -webkit-mask:
                 linear-gradient(#fff 0 0) content-box,
                 linear-gradient(#fff 0 0);
@@ -84,61 +88,69 @@ export class MainHeader extends LitElement {
             -webkit-app-region: no-drag;
             height: 26px;
             padding: 0 13px;
-            background: transparent;
+            background: rgba(255, 255, 255, 0.08);
             border-radius: 9000px;
             justify-content: center;
             width: 78px;
             align-items: center;
             gap: 6px;
             display: flex;
-            border: none;
+            border: 1px solid var(--border-color);
             cursor: pointer;
             position: relative;
+            transition: all var(--transition-fast);
+            color: var(--text-color);
         }
 
         .listen-button:disabled {
             cursor: default;
-            opacity: 0.8;
+            opacity: 0.7;
         }
 
         .listen-button.active::before {
-            background: rgba(215, 0, 0, 0.5);
+            background: var(--recording-color);
+            box-shadow: 0 0 16px var(--recording-glow);
         }
 
         .listen-button.active:hover::before {
-            background: rgba(255, 20, 20, 0.6);
+            background: rgba(255, 59, 48, 0.8);
+            box-shadow: 0 0 20px rgba(255, 59, 48, 0.4);
         }
 
         .listen-button.done {
-            background-color: rgba(255, 255, 255, 0.6);
-            transition: background-color 0.15s ease;
+            background-color: var(--start-button-background);
+            border-color: rgba(0, 0, 0, 0.1);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+            transition: all var(--transition-fast);
         }
 
         .listen-button.done .action-text-content {
-            color: black;
+            color: #000000;
         }
-        
+
         .listen-button.done .listen-icon svg rect,
         .listen-button.done .listen-icon svg path {
-            fill: black;
+            fill: #000000;
         }
 
         .listen-button.done:hover {
-            background-color: #f0f0f0;
+            background-color: var(--start-button-hover-background);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
         }
 
         .listen-button:hover::before {
-            background: rgba(255, 255, 255, 0.18);
+            background: rgba(255, 255, 255, 0.12);
+            border-color: var(--border-color-hover);
         }
 
         .listen-button::before {
             content: '';
             position: absolute;
             top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.08);
             border-radius: 9000px;
             z-index: -1;
-            transition: background 0.15s ease;
+            transition: all var(--transition-fast);
         }
 
         .listen-button::after {
@@ -146,8 +158,8 @@ export class MainHeader extends LitElement {
             position: absolute;
             top: 0; left: 0; right: 0; bottom: 0;
             border-radius: 9000px;
-            padding: 1px;
-            background: linear-gradient(169deg, rgba(255, 255, 255, 0.17) 0%, rgba(255, 255, 255, 0.08) 50%, rgba(255, 255, 255, 0.17) 100%);
+            padding: 0.5px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.04) 50%, rgba(255, 255, 255, 0.08) 100%);
             -webkit-mask:
                 linear-gradient(#fff 0 0) content-box,
                 linear-gradient(#fff 0 0);
@@ -198,11 +210,13 @@ export class MainHeader extends LitElement {
             display: flex;
             padding: 0 8px;
             border-radius: 6px;
-            transition: background 0.15s ease;
+            transition: all var(--transition-fast);
+            cursor: pointer;
         }
 
         .header-actions:hover {
-            background: rgba(255, 255, 255, 0.1);
+            background: var(--hover-background);
+            border-color: var(--border-color-hover);
         }
 
         .ask-action {
@@ -219,10 +233,10 @@ export class MainHeader extends LitElement {
         }
 
         .action-text-content {
-            color: white;
+            color: var(--text-color);
             font-size: 12px;
-            font-family: 'Helvetica Neue', sans-serif;
-            font-weight: 500; /* Medium */
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            font-weight: 500;
             word-wrap: break-word;
         }
 
@@ -247,27 +261,29 @@ export class MainHeader extends LitElement {
         }
 
         .icon-box {
-            color: white;
+            color: var(--text-color);
             font-size: 12px;
-            font-family: 'Helvetica Neue', sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
             font-weight: 500;
-            background-color: rgba(255, 255, 255, 0.1);
-            border-radius: 13%;
+            background-color: var(--button-background);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
             width: 18px;
             height: 18px;
             display: flex;
             align-items: center;
             justify-content: center;
+            transition: all var(--transition-fast);
         }
 
         .settings-button {
             -webkit-app-region: no-drag;
             padding: 5px;
-            border-radius: 50%;
+            border-radius: 6px;
             background: transparent;
-            transition: background 0.15s ease;
-            color: white;
-            border: none;
+            transition: all var(--transition-fast);
+            color: var(--text-color);
+            border: 1px solid transparent;
             cursor: pointer;
             display: flex;
             align-items: center;
@@ -275,7 +291,8 @@ export class MainHeader extends LitElement {
         }
 
         .settings-button:hover {
-            background: rgba(255, 255, 255, 0.1);
+            background: var(--hover-background);
+            border-color: var(--border-color);
         }
 
         .settings-icon {

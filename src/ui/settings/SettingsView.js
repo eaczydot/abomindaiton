@@ -4,7 +4,7 @@ import { html, css, LitElement } from '../assets/lit-core-2.7.4.min.js';
 export class SettingsView extends LitElement {
     static styles = css`
         * {
-            font-family: 'Helvetica Neue', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
             cursor: default;
             user-select: none;
         }
@@ -13,7 +13,7 @@ export class SettingsView extends LitElement {
             display: block;
             width: 240px;
             height: 100%;
-            color: white;
+            color: var(--text-color);
         }
 
         .settings-container {
@@ -21,15 +21,17 @@ export class SettingsView extends LitElement {
             flex-direction: column;
             height: 100%;
             width: 100%;
-            background: rgba(20, 20, 20, 0.8);
-            border-radius: 12px;
-            outline: 0.5px rgba(255, 255, 255, 0.2) solid;
-            outline-offset: -1px;
+            background: rgba(15, 15, 15, 0.4);
+            border-radius: var(--content-border-radius);
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(var(--glass-blur));
+            -webkit-backdrop-filter: blur(var(--glass-blur));
             box-sizing: border-box;
             position: relative;
             overflow-y: auto;
             padding: 12px 12px;
             z-index: 1000;
+            box-shadow: var(--shadow-md), inset 0 1px 2px rgba(255, 255, 255, 0.08);
         }
 
         .settings-container::-webkit-scrollbar {
@@ -37,17 +39,17 @@ export class SettingsView extends LitElement {
         }
 
         .settings-container::-webkit-scrollbar-track {
-            background: rgba(255, 255, 255, 0.05);
+            background: var(--scrollbar-track);
             border-radius: 3px;
         }
 
         .settings-container::-webkit-scrollbar-thumb {
-            background: rgba(255, 255, 255, 0.2);
+            background: var(--scrollbar-thumb);
             border-radius: 3px;
         }
 
         .settings-container::-webkit-scrollbar-thumb:hover {
-            background: rgba(255, 255, 255, 0.3);
+            background: var(--scrollbar-thumb-hover);
         }
 
         .settings-container::before {
@@ -59,11 +61,10 @@ export class SettingsView extends LitElement {
             bottom: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 0, 0, 0.15);
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-            border-radius: 12px;
-            filter: blur(10px);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.01) 100%);
+            border-radius: var(--content-border-radius);
             z-index: -1;
+            pointer-events: none;
         }
             
         .settings-button[disabled],
@@ -78,9 +79,10 @@ export class SettingsView extends LitElement {
             justify-content: space-between;
             align-items: flex-start;
             padding-bottom: 6px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid var(--border-color);
             position: relative;
             z-index: 1;
+            transition: all var(--transition-fast);
         }
 
         .title-line {
@@ -92,13 +94,13 @@ export class SettingsView extends LitElement {
         .app-title {
             font-size: 13px;
             font-weight: 500;
-            color: white;
+            color: var(--text-color);
             margin: 0 0 4px 0;
         }
 
         .account-info {
             font-size: 11px;
-            color: rgba(255, 255, 255, 0.7);
+            color: var(--text-tertiary);
             margin: 0;
         }
 
@@ -131,7 +133,7 @@ export class SettingsView extends LitElement {
             justify-content: space-between;
             align-items: center;
             padding: 4px 0;
-            color: white;
+            color: var(--text-color);
             font-size: 11px;
         }
 
@@ -146,16 +148,18 @@ export class SettingsView extends LitElement {
         }
 
         .cmd-key, .shortcut-key {
-            background: rgba(255, 255, 255, 0.1);
+            background: var(--button-background);
+            border: 1px solid var(--border-color);
             border-radius: 3px;
-            width: 16px;
+            width: 18px;
             height: 16px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 11px;
+            font-size: 10px;
             font-weight: 500;
-            color: rgba(255, 255, 255, 0.9);
+            color: var(--text-secondary);
+            transition: all var(--transition-fast);
         }
 
         /* Buttons Section */
@@ -164,22 +168,22 @@ export class SettingsView extends LitElement {
             flex-direction: column;
             gap: 4px;
             padding-top: 6px;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-top: 1px solid var(--border-color);
             position: relative;
             z-index: 1;
             flex: 1;
         }
 
         .settings-button {
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: var(--button-background);
+            border: 1px solid var(--border-color);
             border-radius: 4px;
-            color: white;
-            padding: 5px 10px;
+            color: var(--text-secondary);
+            padding: 6px 10px;
             font-size: 11px;
-            font-weight: 400;
+            font-weight: 500;
             cursor: pointer;
-            transition: all 0.15s ease;
+            transition: all var(--transition-fast);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -187,8 +191,9 @@ export class SettingsView extends LitElement {
         }
 
         .settings-button:hover {
-            background: rgba(255, 255, 255, 0.15);
-            border-color: rgba(255, 255, 255, 0.3);
+            background: var(--button-background-hover);
+            border-color: var(--border-color-hover);
+            color: var(--text-color);
         }
 
         .settings-button:active {
@@ -204,14 +209,15 @@ export class SettingsView extends LitElement {
         }
 
         .settings-button.danger {
-            background: rgba(255, 59, 48, 0.1);
-            border-color: rgba(255, 59, 48, 0.3);
-            color: rgba(255, 59, 48, 0.9);
+            background: rgba(255, 59, 48, 0.08);
+            border-color: rgba(255, 59, 48, 0.2);
+            color: rgba(255, 59, 48, 0.8);
         }
 
         .settings-button.danger:hover {
             background: rgba(255, 59, 48, 0.15);
-            border-color: rgba(255, 59, 48, 0.4);
+            border-color: rgba(255, 59, 48, 0.3);
+            color: rgba(255, 59, 48, 1);
         }
 
         .move-buttons, .bottom-buttons {
@@ -221,29 +227,37 @@ export class SettingsView extends LitElement {
 
         .api-key-section {
             padding: 6px 0;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-top: 1px solid var(--border-color);
         }
 
         .api-key-section input {
             width: 100%;
-            background: rgba(0,0,0,0.2);
-            border: 1px solid rgba(255,255,255,0.2);
-            color: white;
+            background: var(--input-background);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
             border-radius: 4px;
-            padding: 4px;
+            padding: 5px 8px;
             font-size: 11px;
             margin-bottom: 4px;
             box-sizing: border-box;
+            transition: all var(--transition-fast);
+        }
+
+        .api-key-section input:focus {
+            background: var(--input-background-focused);
+            border-color: var(--focus-border-color);
+            outline: none;
+            box-shadow: var(--focus-glow);
         }
 
         .api-key-section input::placeholder {
-            color: rgba(255, 255, 255, 0.4);
+            color: var(--placeholder-color);
         }
 
         /* Preset Management Section */
         .preset-section {
             padding: 6px 0;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-top: 1px solid var(--border-color);
         }
 
         .preset-header {
